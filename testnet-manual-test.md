@@ -25,19 +25,19 @@ Withdrawal steps:
 UTXO: 2d30657c83853a29d91876b61f46f23e63e8311d185a60e0f06e94ec898a0141
 
 stop bitcoind:
-bitcoin-cli -testnet -rpcport=18332 -datadir=~/bitcoin-test-data stop
+bitcoin-cli -testnet -rpcport=18332 -datadir=/root/bitcoin-test-data stop
 
 start bitcoind:
-bitcoind -testnet -datadir=~/bitcoin-test-data -daemon -txindex=1
+bitcoind -testnet -datadir=/root/bitcoin-test-data -daemon -txindex=1
 
 make sure it's synched:
-bitcoin-cli -testnet -rpcport=18332 -datadir=~/bitcoin-test-data getblockcount
+bitcoin-cli -testnet -rpcport=18332 -datadir=/root/bitcoin-test-data getblockcount
 
 get UTXOs from cold storage address:
-bitcoin-cli -testnet -rpcport=18332 -datadir=~/bitcoin-test-data scantxoutset start '["addr(tb1q3s8qg5ddnsc439463tf542ldkeq0m33cj454s4nr6xv2jvraqhvq68423a)"]'
+bitcoin-cli -testnet -rpcport=18332 -datadir=/root/bitcoin-test-data scantxoutset start '["addr(tb1q3s8qg5ddnsc439463tf542ldkeq0m33cj454s4nr6xv2jvraqhvq68423a)"]'
 
 get raw transaction from transaction id:
-bitcoin-cli -testnet -rpcport=18332 -datadir=~/bitcoin-test-data getrawtransaction 2d30657c83853a29d91876b61f46f23e63e8311d185a60e0f06e94ec898a0141
+bitcoin-cli -testnet -rpcport=18332 -datadir=/root/bitcoin-test-data getrawtransaction 2d30657c83853a29d91876b61f46f23e63e8311d185a60e0f06e94ec898a0141
 
 Sample raw transaction:
 02000000000101416282624ec14b046a2a33873d946af273d9409e0f1a42be23deae0d4ff6d3130000000000feffffff02a0860100000000002200208c0e0451ad9c315896ba8ad34aabedb640fdc6389569585663d198a9307d05d8a052a40000000000160014d5cd4b3b622fc59351b68f7729210eff641db2590247304402204a26e2d5fddbaf156b90f94303b0518a429f950aa832f224a3f7f4e543f17ef9022002da07a49674c8da53670aa8c561de069c8358c34e54dc1206c7606cd65a1fa7012103b03453e8270d87d7a1763d925322a14523f9371b711c3a09103ddcb8873bf9a4568c2000
